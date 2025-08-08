@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Django
+db.sqlite3
+*.log
+
+# Env + IDE
+.env
+*.swp
+*.swo
+.idea/
+.vscode/
+*.bak
+venv/
+env/
+
+# OS cruft
+.DS_Store
+Thumbs.db

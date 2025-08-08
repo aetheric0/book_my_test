@@ -83,6 +83,8 @@ TEMPLATES = [
     },
 ]
 
+TEMPLATES[0]['DIRS'] = [BASE_DIR / 'frontend']
+
 WSGI_APPLICATION = 'bookmytest_backend.wsgi.application'
 
 

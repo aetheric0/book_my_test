@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>BookMyTest</title></head>
+<body>
+  <h1>Book a Lab Test</h1>
+  <form id="booking-form">
+    <input name="patient_name" placeholder="Full Name" required><br>
+    <input name="phone" placeholder="Phone Number" required><br>
+    <input name="lab" placeholder="Lab ID (e.g. 1)" required><br>
+    <input name="test_type" placeholder="Test Type" required><br>
+    <input name="appointment_date" type="date" required><br>
+    <button type="submit">Submit Booking</button>
+  </form>
+
+  <script>
+    document.getElementById("booking-form").onsubmit = async function(e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const payload = Object.fromEntries(formData);
+      payload.lab = Number(payload.lab);
+
+      const res = await fetch("/api/bookings/create/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await res.json();
+      alert(res.ok ? "Booking successful!" : "Error: " + JSON.stringify(result));
+    };
+  </script>
+</body>
+</html>
