@@ -2,9 +2,11 @@ from django.db import models
 from django.contrib.auth.models import User
 
 class Booking(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    patient_name = models.CharField(max_length=100, default='Anonymous')
+    phone = models.CharField(max_length=20, default='+254700000000')
     lab = models.ForeignKey('labs.Lab', on_delete=models.CASCADE)
     test_type = models.CharField(max_length=100)
-    date = models.DateField()
-    time = models.TimeField()
-    confirmed = models.BooleanField(default=False)
+    appointment_date = models.DateField()
+
+    def __str__(self):
+        return f"{self.patient_name} - {self.test_type} @ {self.lab.name}"

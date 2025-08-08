@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     
     # REST FRAMEWORK
-    'rest_framework'
+    'rest_framework',
 
     #APPS
     'bookings',
